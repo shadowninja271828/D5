@@ -22,7 +22,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-canvas/95">
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label="The Fitness Castle home">
           <span className="h-6 w-1.5 shrink-0 rounded-sm bg-gold" aria-hidden />
