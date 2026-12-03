@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Crown, Menu, Phone, X } from "lucide-react";
 import { site } from "@/config/site";
@@ -21,6 +21,17 @@ export function Header() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  function handleMobileNav(e: MouseEvent<HTMLAnchorElement>, href: string) {
+    e.preventDefault();
+    setOpen(false);
+    const id = href.replace(/^#/, "");
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      window.history.replaceState(null, "", href);
+    }
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas">
@@ -72,7 +83,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line text-ink md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors hover:border-gold/60 active:scale-95 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -83,40 +94,58 @@ export function Header() {
 
       <AnimatePresence>
         {open && (
-          <motion.nav
-            id="mobile-menu"
-            aria-label="Mobile"
-            initial={reduce ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-line bg-canvas md:hidden"
-          >
-            <div className="flex flex-col gap-1 px-4 py-4">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-3 font-display text-lg font-bold tracking-wide text-ink uppercase hover:bg-surface"
-                >
-                  {l.label}
-                </a>
-              ))}
-              <div className="mt-2 grid grid-cols-[auto_1fr] gap-2.5">
-                <a
-                  href={`tel:${site.phone}`}
-                  aria-label={`Call ${site.whatsappDisplay}`}
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-line bg-surface text-ink"
-                >
-                  <Phone size={18} aria-hidden />
-                </a>
-                <ButtonLink href="#trial" onClick={() => setOpen(false)} className="w-full uppercase">
-                  Free Trial
-                </ButtonLink>
+          <>
+            {/* Tap-outside backdrop */}
+            <motion.div
+              aria-hidden
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-x-0 top-18 bottom-0 z-40 bg-canvas/70 md:hidden"
+            />
+
+            {/* Floating dropdown panel (does not shift document flow) */}
+            <motion.nav
+              id="mobile-menu"
+              aria-label="Mobile"
+              initial={reduce ? false : { opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-0 top-full z-50 border-b border-line bg-canvas shadow-2xl md:hidden"
+            >
+              <div className="flex flex-col gap-1 px-4 py-4">
+                {links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    onClick={(e) => handleMobileNav(e, l.href)}
+                    className="rounded-md px-3 py-3 font-display text-lg font-bold tracking-wide text-ink uppercase transition-colors hover:bg-surface hover:text-gold"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+                <div className="mt-2 grid grid-cols-[auto_1fr] gap-2.5">
+                  <a
+                    href={`tel:${site.phone}`}
+                    aria-label={`Call ${site.whatsappDisplay}`}
+                    className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-line bg-surface text-ink"
+                  >
+                    <Phone size={18} aria-hidden />
+                  </a>
+                  <ButtonLink
+                    href="#trial"
+                    onClick={(e) => handleMobileNav(e, "#trial")}
+                    className="w-full uppercase"
+                  >
+                    Free Trial
+                  </ButtonLink>
+                </div>
               </div>
-            </div>
-          </motion.nav>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </header>
