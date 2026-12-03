@@ -72,7 +72,7 @@ export function MotionCard({
   const reduce = useReducedMotion();
   return (
     <motion.div
-      className={`rounded-lg border border-line bg-surface transition-colors duration-200 hover:border-gold/60 ${className}`}
+      className={`surface-steel group rounded-lg border border-line transition-colors duration-300 hover:border-gold/60 ${className}`}
       initial={reduce ? false : { opacity: 0, y: 16 }}
       whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
       whileHover={reduce ? undefined : { y: -3 }}
@@ -85,24 +85,30 @@ export function MotionCard({
 }
 
 export function SectionHeading({
+  index,
   eyebrow,
   title,
   sub,
 }: {
+  index: string;
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   sub?: string;
 }) {
   return (
-    <Reveal className="mb-10 max-w-2xl md:mb-14">
-      <p className="mb-3 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-gold uppercase">
-        <span className="h-px w-8 bg-gold" aria-hidden />
-        {eyebrow}
-      </p>
-      <h2 className="font-display text-4xl leading-[0.95] font-extrabold tracking-tight uppercase sm:text-5xl">
-        {title}
-      </h2>
-      {sub && <p className="mt-4 text-base leading-relaxed text-muted">{sub}</p>}
+    <Reveal className="mb-12 md:mb-16">
+      <div className="mb-6 flex items-center gap-4 text-xs font-semibold tracking-[0.25em] uppercase">
+        <span className="font-display text-sm tracking-[0.15em] text-gold">{index}</span>
+        <span className="h-px flex-1 bg-line" aria-hidden />
+        <span className="text-muted">{eyebrow}</span>
+      </div>
+      <div className="grid gap-5 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-12">
+        <h2 className="font-display text-[2.6rem] leading-[0.92] font-extrabold tracking-[-0.01em] uppercase sm:text-6xl">
+          {title}
+        </h2>
+        {sub && <p className="max-w-md text-base leading-relaxed text-muted md:pb-1.5 md:justify-self-end">{sub}</p>}
+      </div>
     </Reveal>
   );
 }
+

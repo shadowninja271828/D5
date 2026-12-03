@@ -12,12 +12,21 @@ export function Location() {
 
   return (
     <section id="location">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-        <SectionHeading eyebrow="Location & Hours" title="Find the Castle." />
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+        <SectionHeading
+          index="04"
+          eyebrow="Location & Hours"
+          title={
+            <>
+              Find the <span className="text-gold">Castle.</span>
+            </>
+          }
+          sub="Right on Thana Rd — easy to reach from anywhere in Tarakeswar."
+        />
 
         <div className="grid gap-5 lg:grid-cols-2">
           {/* Info */}
-          <Reveal className="rounded-lg border border-line bg-surface p-6 sm:p-8">
+          <Reveal className="surface-steel rounded-lg border border-line p-6 sm:p-8">
             <div className="flex items-start gap-3">
               <MapPin size={22} className="mt-1 shrink-0 text-gold" aria-hidden />
               <div>
@@ -62,19 +71,9 @@ export function Location() {
               alt="Inside a strength training gym"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover opacity-40 grayscale"
+              className="object-cover opacity-50 grayscale"
             />
             <div className="absolute inset-0 bg-linear-to-t from-canvas via-canvas/70 to-canvas/30" aria-hidden />
-            {/* subtle grid to suggest a map */}
-            <div
-              className="absolute inset-0 opacity-[0.07]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(#F5F5F7 1px, transparent 1px), linear-gradient(90deg, #F5F5F7 1px, transparent 1px)",
-                backgroundSize: "40px 40px",
-              }}
-              aria-hidden
-            />
             <div className="relative flex h-full min-h-[340px] flex-col justify-end p-6 sm:p-8">
               <span className="mb-auto inline-flex h-12 w-12 items-center justify-center rounded-md bg-gold text-canvas">
                 <MapPin size={24} aria-hidden />

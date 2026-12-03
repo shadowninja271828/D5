@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Crown, Menu, Phone, X } from "lucide-react";
+import { site } from "@/config/site";
 import { ButtonLink } from "./motion";
 
 const links = [
@@ -23,28 +24,50 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label="The Fitness Castle home">
-          <span className="h-6 w-1.5 shrink-0 rounded-sm bg-gold" aria-hidden />
-          <span className="truncate font-display text-xl font-extrabold tracking-tight uppercase sm:text-2xl">
-            The Fitness Castle
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="The Fitness Castle home">
+          <span className="h-7 w-1 shrink-0 rounded-sm bg-gold" aria-hidden />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-gold/30 bg-gold/[0.12] text-gold">
+            <Crown size={18} strokeWidth={2.2} aria-hidden />
+          </span>
+          <span className="flex min-w-0 flex-col leading-none">
+            <span className="truncate font-display text-lg font-extrabold tracking-wide uppercase sm:text-xl">
+              The Fitness
+            </span>
+            <span className="font-display text-[11px] font-bold tracking-[0.28em] text-gold uppercase">
+              Castle
+            </span>
           </span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-ink"
+              className="group relative py-1 text-sm font-medium text-muted transition-colors hover:text-ink"
             >
               {l.label}
+              <span
+                className="absolute inset-x-0 -bottom-1 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-200 group-hover:scale-x-100"
+                aria-hidden
+              />
             </a>
           ))}
-          <ButtonLink href="#trial" className="!px-5 !py-2.5">
+        </nav>
+
+        <div className="hidden items-center gap-2.5 md:flex">
+          <a
+            href={`tel:${site.phone}`}
+            aria-label={`Call ${site.whatsappDisplay}`}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-gold/60 hover:text-gold"
+          >
+            <Phone size={16} aria-hidden />
+          </a>
+          <ButtonLink href="#trial" className="!px-5 !py-2.5 uppercase">
             Free Trial
           </ButtonLink>
-        </nav>
+        </div>
 
         <button
           type="button"
@@ -75,14 +98,23 @@ export function Header() {
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-3 font-display text-lg font-bold tracking-wide uppercase text-ink hover:bg-surface"
+                  className="rounded-md px-3 py-3 font-display text-lg font-bold tracking-wide text-ink uppercase hover:bg-surface"
                 >
                   {l.label}
                 </a>
               ))}
-              <ButtonLink href="#trial" onClick={() => setOpen(false)} className="mt-2 w-full">
-                Free Trial
-              </ButtonLink>
+              <div className="mt-2 grid grid-cols-[auto_1fr] gap-2.5">
+                <a
+                  href={`tel:${site.phone}`}
+                  aria-label={`Call ${site.whatsappDisplay}`}
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-line bg-surface text-ink"
+                >
+                  <Phone size={18} aria-hidden />
+                </a>
+                <ButtonLink href="#trial" onClick={() => setOpen(false)} className="w-full uppercase">
+                  Free Trial
+                </ButtonLink>
+              </div>
             </div>
           </motion.nav>
         )}
